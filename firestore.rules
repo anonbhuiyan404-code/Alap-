@@ -1,0 +1,143 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCompanion(val) {
+      return val is string && (val == 'maya' || val == 'sami');
+    }
+
+    function isValidGender(val) {
+      return val is string && (val == 'male' || val == 'female' || val == 'unset');
+    }
+
+    function isValidMemoryCategory(val) {
+      return val is string && val in [
+        'name', 'like', 'dislike', 'hobby', 'work', 'study', 'date', 'routine', 'goal', 'other'
+      ];
+    }
+
+    function isValidAction(val) {
+      return val is string && val.size() <= 24 && val in [
+        '', 'smile', 'laugh', 'blush', 'listen', 'care', 'pout', 'wave'
+      ];
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidGender(data.gender) &&
+             isValidCompanion(data.activeCompanion) &&
+             data.saveMemoryEnabled is bool &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 80)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMemoryItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidMemoryCategory(data.category) &&
+             data.memoryKey is string && data.memoryKey.size() >= 1 && data.memoryKey.size() <= 80 &&
+             data.value is string && data.value.size() >= 1 && data.value.size() <= 400 &&
+             data.sourceCompanion is string && data.sourceCompanion in ['maya', 'sami', 'user'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidCompanion(data.companion) &&
+             data.role is string && data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+             (!('action' in data) || isValidAction(data.action)) &&
+             (!('styleNote' in data) || (data.styleNote is string && data.styleNote.size() <= 64)) &&
+             (!('ttsText' in data) || (data.ttsText is string && data.ttsText.size() <= 2400)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'gender', 'activeCompanion', 'saveMemoryEnabled', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'gender', 'activeCompanion', 'saveMemoryEnabled', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'gender', 'activeCompanion', 'saveMemoryEnabled', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /memories/{memoryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(memoryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(memoryId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'category', 'memoryKey', 'value', 'sourceCompanion', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'category', 'memoryKey', 'value', 'sourceCompanion', 'createdAt', 'updatedAt']) &&
+                         isValidMemoryItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(memoryId) &&
+                         isValidMemoryItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['category', 'memoryKey', 'value', 'sourceCompanion', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(memoryId);
+      }
+
+      match /messages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(messageId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'companion', 'role', 'text', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'companion', 'role', 'text', 'action', 'styleNote', 'ttsText', 'createdAt']) &&
+                         isValidChatMessage(incoming());
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(messageId);
+      }
+    }
+  }
+}

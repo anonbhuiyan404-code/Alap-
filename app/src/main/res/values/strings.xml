@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">Alap AI</string>
+
+    <!-- Brand & Auth -->
+    <string name="auth_title">Alap AI</string>
+    <string name="auth_subtitle_bn">তোমার বন্ধু, সবসময় পাশে</string>
+    <string name="auth_subtitle_en">Warm Bangladeshi Bangla AI companions with adaptive tone and selective memory.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_ai_disclosure">Fictional adult AI companions. Friendly, tasteful conversations only.</string>
+    <string name="auth_cancelled_notice">Sign-in was cancelled. Tap to try again.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Who should greet you first?</string>
+    <string name="onboarding_subtitle">Select your gender for initial matching. You can switch between Maya and Sami anytime in Settings.</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_male_match">Starts with Maya</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_female_match">Starts with Sami</string>
+    <string name="onboarding_continue">Continue</string>
+
+    <!-- Companions -->
+    <string name="companion_maya">Maya</string>
+    <string name="companion_sami">Sami</string>
+    <string name="companion_maya_badge">Warm &amp; witty AI companion</string>
+    <string name="companion_sami_badge">Calm &amp; easygoing AI companion</string>
+
+    <!-- Home Hub -->
+    <string name="input_placeholder_bn">মেসেজ লেখো...</string>
+    <string name="quick_nav_chat">Chat</string>
+    <string name="quick_nav_memories">Memories</string>
+    <string name="quick_nav_voice">Live Voice</string>
+    <string name="starter_1_title">আজকের দিনটা কেমন গেল?</string>
+    <string name="starter_1_sub">গল্প করো বা একটু আড্ডা দাও</string>
+    <string name="starter_2_title">আমার মুড ভালো করে দাও</string>
+    <string name="starter_2_sub">হালকা হাসি আর ভালো ভাইব</string>
+    <string name="starter_3_title">একটা ছোট্ট লক্ষ্য নিয়ে ভাবি</string>
+    <string name="starter_3_sub">পড়াশোনা, কাজ বা রুটিন প্ল্যান</string>
+    <string name="starter_4_title">আমার পছন্দগুলো মনে রেখো</string>
+    <string name="starter_4_sub">গুরুত্বপূর্ণ তথ্যই শুধু সেভ হয়</string>
+
+    <!-- Live Voice -->
+    <string name="live_voice_title">Live Voice</string>
+    <string name="voice_status_idle">Tap mic to speak</string>
+    <string name="voice_status_listening">Listening...</string>
+    <string name="voice_status_thinking">Thinking...</string>
+    <string name="voice_status_speaking">Speaking...</string>
+    <string name="voice_status_muted">Audio muted</string>
+    <string name="voice_permission_needed">Microphone permission is required for Live Voice.</string>
+    <string name="voice_permission_button">Allow Microphone</string>
+    <string name="voice_not_available">Voice recognition is unavailable on this device. You can still chat by typing.</string>
+
+    <!-- Chat -->
+    <string name="chat_clear_title">Clear chat history?</string>
+    <string name="chat_clear_body">This removes current chat bubbles while keeping your saved important memories.</string>
+    <string name="chat_empty_title">কথা শুরু করো</string>
+    <string name="chat_empty_sub">বাংলায় বা Banglish-এ যেকোনো কিছু বলো</string>
+
+    <!-- Memories -->
+    <string name="memories_title">Memories</string>
+    <string name="memories_search_placeholder">Search saved facts...</string>
+    <string name="memories_section_today">Today</string>
+    <string name="memories_section_earlier">Earlier</string>
+    <string name="memories_empty_title">No saved memories yet</string>
+    <string name="memories_empty_sub">Only lasting, meaningful facts (like your name, hobbies, goals, or favorites) are remembered — never raw chat logs.</string>
+    <string name="memories_add_title">Add important fact</string>
+    <string name="memories_edit_title">Edit memory</string>
+    <string name="memories_delete_confirm">Delete this memory?</string>
+    <string name="memories_clear_all_title">Clear all memories?</string>
+    <string name="memories_clear_all_body">This permanently removes every saved fact linked to your account.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_companion_label">Active Companion</string>
+    <string name="settings_companion_desc">Switch between Maya and Sami anytime</string>
+    <string name="settings_save_memory_label">Save Memory</string>
+    <string name="settings_save_memory_desc">Remember only lasting important facts</string>
+    <string name="settings_clear_memory">Clear All Memory</string>
+    <string name="settings_clear_chat">Clear Chat History</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_voice_note">Voice replies use natural Bangladeshi Bangla (bn-BD) with soft conversational pacing.</string>
+
+    <!-- Common Actions & Content Descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_more">More options</string>
+    <string name="cd_mic">Microphone</string>
+    <string name="cd_send">Send message</string>
+    <string name="cd_attach">Quick actions</string>
+    <string name="cd_mute">Toggle mute</string>
+    <string name="cd_end_call">End live voice</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_play_voice">Play voice reply</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="profile_load_error">Could not load your profile. Check your connection and try again.</string>
+    <string name="voice_search_listening">Listening for search...</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Alap AI",
+  "description": "Alap AI: Bangladeshi Bangla AI companion app with neon-wave voice orb, Google Sign-In, companion switching (Maya & Sami), and selective important-only memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

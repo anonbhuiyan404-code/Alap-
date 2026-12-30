@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Signed-in user's companion preferences and onboarding state",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name of the signed-in user"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female", "unset"],
+          "description": "User gender used for initial companion matching"
+        },
+        "activeCompanion": {
+          "type": "string",
+          "enum": ["maya", "sami"],
+          "description": "Currently selected AI companion"
+        },
+        "saveMemoryEnabled": {
+          "type": "boolean",
+          "description": "Whether selective important-only memory saving is enabled"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "gender", "activeCompanion", "saveMemoryEnabled", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Selective lasting fact extracted about the user (never raw chat logs)",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["name", "like", "dislike", "hobby", "work", "study", "date", "routine", "goal", "other"],
+          "description": "Memory fact category"
+        },
+        "memoryKey": {
+          "type": "string",
+          "description": "Canonical deduplication key for the fact"
+        },
+        "value": {
+          "type": "string",
+          "description": "Concise lasting fact value"
+        },
+        "sourceCompanion": {
+          "type": "string",
+          "enum": ["maya", "sami", "user"],
+          "description": "Which companion saved or user edited the fact"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "category", "memoryKey", "value", "sourceCompanion", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Short-term conversational message displayed in the Chat screen",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "companion": {
+          "type": "string",
+          "enum": ["maya", "sami"],
+          "description": "Companion associated with this message"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message sender role"
+        },
+        "text": {
+          "type": "string",
+          "description": "Bangla or English message text"
+        },
+        "action": {
+          "type": "string",
+          "description": "Companion stage action tag"
+        },
+        "styleNote": {
+          "type": "string",
+          "description": "Detected Bangla conversational style tag"
+        },
+        "ttsText": {
+          "type": "string",
+          "description": "Optional expressive text for TTS playback"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Message timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "companion", "role", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile, gender selection, active companion, and memory toggle"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "MemoryItem" },
+      "description": "Selective important-only long-term facts keyed by user UID"
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Active conversation bubbles scoped to user UID"
+    }
+  }
+}
